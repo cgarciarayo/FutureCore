@@ -1,0 +1,55 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: futurecore-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: practica
+    ports:
+      - "3310:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/practica_final_schema.sql:/docker-entrypoint-initdb.d/01_practica_final_schema.sql
+      - ./database/datos_prueba_futurecore.sql:/docker-entrypoint-initdb.d/02_datos_prueba_futurecore.sql
+    networks:
+      - futurecore-network
+
+  backend:
+    build:
+      context: ./backend
+    container_name: futurecore-backend
+    restart: always
+    depends_on:
+      - mysql
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/practica?useSSL=false&serverTimezone=Europe/Madrid&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      ANALYSIS_PYTHON_COMMAND: python
+      ANALYSIS_PYTHON_SCRIPT_PATH: backend/python/dashboard_analysis.py
+    ports:
+      - "8083:8082"
+    networks:
+      - futurecore-network
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: /api
+    container_name: futurecore-frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+    networks:
+      - futurecore-network
+
+volumes:
+  mysql_data:
+
+networks:
+  futurecore-network:
+    driver: bridge

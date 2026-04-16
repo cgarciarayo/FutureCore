@@ -1,0 +1,238 @@
+:root {
+  --color-primary: #026fc1;
+  --color-primary-2: #028cf5;
+  --color-secondary: #008ed6;
+  --color-soft-blue: #d4f1ff;
+  --color-background: #f3f7fb;
+  --color-dark: #001021;
+  --color-white: #ffffff;
+  --color-border: #d9e4ee;
+  --color-text: #233242;
+  --color-text-soft: #64748b;
+  --color-success: #198754;
+  --color-warning: #fd7e14;
+  --color-danger: #dc3545;
+  --shadow-soft: 0 10px 24px rgba(0, 16, 33, 0.08);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--color-background);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.page-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 1.5rem;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-dark);
+}
+
+.page-subtitle {
+  margin: 0.5rem 0 0;
+  color: var(--color-text-soft);
+  line-height: 1.6;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn,
+.success-btn,
+.danger-btn,
+.warning-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 0.82rem 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover,
+.success-btn:hover,
+.danger-btn:hover,
+.warning-btn:hover {
+  transform: translateY(-1px);
+}
+
+.primary-btn {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.primary-btn:hover {
+  background-color: #025da2;
+}
+
+.secondary-btn {
+  background-color: #e8eef5;
+  color: var(--color-dark);
+}
+
+.secondary-btn:hover {
+  background-color: #dde6ef;
+}
+
+.success-btn {
+  background-color: var(--color-success);
+  color: var(--color-white);
+}
+
+.success-btn:hover {
+  background-color: #157347;
+}
+
+.warning-btn {
+  background-color: var(--color-warning);
+  color: var(--color-white);
+}
+
+.warning-btn:hover {
+  background-color: #e46f0b;
+}
+
+.danger-btn {
+  background-color: var(--color-danger);
+  color: var(--color-white);
+}
+
+.danger-btn:hover {
+  background-color: #bb2d3b;
+}
+
+.soft-panel {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.2rem;
+}
+
+.table-shell {
+  overflow-x: auto;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.table-shell table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-shell th,
+.table-shell td {
+  padding: 1rem;
+  border-bottom: 1px solid #edf2f7;
+  text-align: left;
+  font-size: 0.95rem;
+  vertical-align: middle;
+}
+
+.table-shell th {
+  background-color: #f7fafc;
+  color: var(--color-dark);
+  font-weight: 700;
+}
+
+.table-shell tbody tr:hover {
+  background-color: #f8fbff;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.status-chip--info {
+  background-color: var(--color-soft-blue);
+  color: var(--color-primary);
+}
+
+.status-chip--success {
+  background-color: #dff5e8;
+  color: var(--color-success);
+}
+
+.status-chip--neutral {
+  background-color: #eef3f8;
+  color: #4b5d71;
+}
+
+.input-base,
+.select-base,
+.textarea-base {
+  width: 100%;
+  border: 1px solid #cfd9e3;
+  border-radius: 10px;
+  padding: 0.85rem 0.95rem;
+  background-color: var(--color-white);
+  color: var(--color-text);
+}
+
+.input-base:focus,
+.select-base:focus,
+.textarea-base:focus {
+  outline: none;
+  border-color: var(--color-primary-2);
+  box-shadow: 0 0 0 4px rgba(2, 140, 245, 0.12);
+}
+
+@media (max-width: 900px) {
+  .page-title {
+    font-size: 1.6rem;
+  }
+}
